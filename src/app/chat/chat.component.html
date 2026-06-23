@@ -1,0 +1,46 @@
+<div class="chat-container">
+  <div class="chat-header">
+    <h2>HR Policy Assistant</h2>
+    <span class="status-badge">Online</span>
+  </div>
+
+  <div class="messages">
+    <div
+      *ngFor="let message of messages"
+      class="message-wrapper"
+      [class.user-wrapper]="message.type==='user'"
+      [class.bot-wrapper]="message.type==='bot'"
+    >
+      <!-- Message Bubble -->
+      <div class="message-bubble" [class.user]="message.type==='user'" [class.bot]="message.type==='bot'">
+        <div class="message-text">
+          {{message.text}}
+        </div>
+        
+        <!-- Sources Section inside Bot Message -->
+        <div *ngIf="message.sources && message.sources.length > 0" class="sources-section">
+          <span class="sources-title">Sources:</span>
+          <div class="sources-badges">
+            <span *ngFor="let source of message.sources" class="source-badge">
+              📄 {{source}}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="input-section">
+    <input
+      [(ngModel)]="question"
+      (keyup.enter)="send()"
+      placeholder="Ask an HR policy question..."
+    >
+    <button (click)="send()">
+      <span>Send</span>
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+        <path d="M15.964.686a.5.5 0 0 0-.65-.65L.767 5.855H.766l-.452.18a.5.5 0 0 0-.082.887l.41.26.001.002 4.995 3.178 3.178 4.995.26.41a.5.5 0 0 0 .886-.083l6-15Zm-1.833 1.89L6.637 10.07l-.215-.338a.5.5 0 0 0-.154-.154l-.338-.215 7.494-7.494 1.178-.471-.47 1.178Z"/>
+      </svg>
+    </button>
+  </div>
+</div>
